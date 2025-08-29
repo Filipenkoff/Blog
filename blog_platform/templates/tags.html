@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if tag %}
+    <h2>Posts tagged with "{{ tag.name }}"</h2>
+    
+    {% for post in posts %}
+    <div class="post">
+        <h3><a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a></h3>
+        <p class="meta">By {{ post.author.username }} on {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <div class="content">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</div>
+        
+        {% if post.is_private %}
+        <span class="private-badge">Private</span>
+        {% endif %}
+        
+        <p><a href="{{ url_for('view_post', post_id=post.id) }}">Read more →</a></p>
+    </div>
+    {% else %}
+    <p>No posts found with this tag.</p>
+    {% endfor %}
+    
+    <p><a href="{{ url_for('tags') }}">← Back to all tags</a></p>
+{% else %}
+    <h2>All Tags</h2>
+    
+    {% if tags %}
+    <div class="tags-cloud">
+        {% for tag in tags %}
+        <a href="{{ url_for('tags', tag=tag.name) }}" class="tag">{{ tag.name }} ({{ tag.posts | length }})</a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No tags available.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
